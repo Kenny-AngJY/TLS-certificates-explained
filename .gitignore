@@ -46,3 +46,14 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+# Private keys, certificates and signing requests
+*.key
+*.pem
+*.csr
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.srl
