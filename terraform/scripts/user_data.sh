@@ -3,7 +3,7 @@
 ### Get the latest bug fixes and security updates by updating the software on your EC2 instance
 dnf update -y
 ### Install the Amazon SSM Agent
-sudo yum install -y https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/linux_amd64/amazon-ssm-agent.rpm
+sudo dnf install -y https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/linux_amd64/amazon-ssm-agent.rpm
 sudo systemctl enable amazon-ssm-agent
 sudo systemctl start amazon-ssm-agent
 ### Install Apache Websever

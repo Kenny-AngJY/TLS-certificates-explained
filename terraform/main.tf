@@ -62,7 +62,7 @@ resource "aws_launch_template" "ec2" {
     market_type = "spot"
   }
 
-  instance_type = "t2.micro"
+  instance_type = "t3.micro"
 
   metadata_options {
     http_endpoint               = "enabled"
@@ -90,7 +90,7 @@ resource "aws_launch_template" "ec2" {
 
 # EC2
 resource "aws_instance" "ec2" {
-  subnet_id = var.create_vpc ? module.vpc[0].list_of_private_subnet_ids[0] : var.list_of_public_subnet_ids[0]
+  subnet_id = var.create_vpc ? module.vpc[0].list_of_private_subnet_ids[0] : var.list_of_private_subnet_ids[0]
   launch_template {
     id      = aws_launch_template.ec2.id
     version = "$Latest"
@@ -154,7 +154,7 @@ resource "aws_lb_listener" "https" {
   load_balancer_arn = aws_lb.alb.arn
   port              = "443"
   protocol          = "HTTPS"
-  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
   certificate_arn   = var.certificate_arn
 
   default_action {

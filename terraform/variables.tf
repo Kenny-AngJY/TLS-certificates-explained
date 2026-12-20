@@ -18,7 +18,7 @@ variable "vpc_id" {
 variable "ami_id" {
   description = "AMI ID to use for the EC2 instances."
   type        = string
-  default     = "ami-0435fcf800fb5418d"
+  default     = "ami-05266976ec8b353b8" # Amazon Linux 2023 AMI 2023.12.20261219.0 x86_64 HVM kernel-6.18
 }
 
 variable "list_of_public_subnet_ids" {
@@ -34,9 +34,9 @@ variable "list_of_private_subnet_ids" {
 }
 
 variable "create_https_listener" {
-  description = "Choose whether to create the HTTPS Listener on ALB."
+  description = "Choose whether to create the HTTPS Listener on ALB. Requires certificate_arn."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "certificate_arn" {

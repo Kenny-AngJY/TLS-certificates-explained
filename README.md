@@ -10,12 +10,12 @@ https://medium.com/@kennyangjy/
 
 ### To provision the resources in this repository:
 1. `git clone https://github.com/Kenny-AngJY/TLS-certificates-explained.git`
-
-2. `terraform init`
-3. `terraform plan`
-<br>There should be 37 resources to be created.
-<br> If you want to create a HTTPS listener, set the `create_https_listener` variable to `true` and set the `certificate_arn` variable to the ACM certificate's ARN.
-4. `terraform apply`
+2. `cd TLS-certificates-explained/terraform`
+3. `terraform init`
+4. `terraform plan`
+<br>There should be 36 resources to be created.
+<br> If you want to create a HTTPS listener, set the `create_https_listener` variable to `true` and set the `certificate_arn` variable to the ACM certificate's ARN. This adds 1 more resource.
+5. `terraform apply`
 <br>As no backend is defined, the default backend will be local. 
 <br>Do wait for 5 minutes for the resources to be provisioned.
 
@@ -25,7 +25,7 @@ https://medium.com/@kennyangjy/
 
 ### tflint commands
 ```bash
-tflint --init
 cd ./terraform
+tflint --init
 tflint --recursive --format compact --minimum-failure-severity=warning
 ```
